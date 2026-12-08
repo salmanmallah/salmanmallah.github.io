@@ -25,11 +25,11 @@
   <div class="container">
     <p style="margin-bottom:14px;"><a href="/">&larr; Back to Study Clock Home</a></p>
     <h1>Privacy Policy — Study Clock</h1>
-    <p class="meta">Effective Date: December 6, 2026 &bull; Package Name: <code>com.salman.studyclock</code> &bull; Developer: Salman Mallah (<a href="mailto:developer.salmanmallah@gmail.com">developer.salmanmallah@gmail.com</a>)</p>
+    <p class="meta">Effective Date: December 9, 2026 &bull; Package Name: <code>com.salman.studyclock</code> &bull; Developer: Salman Mallah (<a href="mailto:developer.salmanmallah@gmail.com">developer.salmanmallah@gmail.com</a>)</p>
 
     <div class="card">
       <h2>1. Overview &amp; Offline-First Design</h2>
-      <p>Study Clock (<code>com.salman.studyclock</code>) <code>v1.0.0</code> is 100% free and completely ad-free, with all features unlocked — including all Pure OLED themes, clock fonts, Focus Card templates, and CSV study export — and is built offline-first. You can use all core clock, flip clock, countdown timer, stopwatch, Pomodoro, and local study session tracking features in <strong>Guest Mode</strong> without creating an account or syncing your study logs to our servers. In <code>v1.0.0</code>, there are zero advertisements, zero Google Mobile Ads SDK initialization, and zero Advertising ID collection.</p>
+      <p>Study Clock (<code>com.salman.studyclock</code>) is 100% free with all features unlocked — including all Pure OLED themes, clock fonts, Focus Card templates, and CSV study export — and is built offline-first. You can use all core clock, flip clock, countdown timer, stopwatch, Pomodoro, and local study session tracking features in <strong>Guest Mode</strong> without creating an account or syncing your study logs to our servers. Study Clock is supported by minimal, non-intrusive Google AdMob ads shown only outside active or paused focus sessions (subject to UMP consent where required), which involves standard ad-delivery and Advertising ID data collection by the Google Mobile Ads SDK as detailed in Section 4 below.</p>
     </div>
 
     <div class="card">
@@ -51,24 +51,24 @@
     </div>
 
     <div class="card">
-      <h2>4. Advertising &amp; Future Monetization</h2>
+      <h2>4. Advertising, Advertising ID &amp; UMP GDPR Consent</h2>
       <ul>
-        <li><strong><code>v1.0.0</code> Release (Ad-Free):</strong> Study Clock <code>v1.0.0</code> shows no advertisements, does not initialize the Google Mobile Ads SDK, does not request <code>com.google.android.gms.permission.AD_ID</code> or Android AdServices permissions, and does not collect or share Advertising ID or ad telemetry.</li>
-        <li><strong>Future Updates:</strong> If optional, focus-safe advertisements (such as Google AdMob with EU/EEA/UK UMP consent) are enabled in a future release (<code>v1.0.1+</code>), this Privacy Policy and Google Play Data Safety disclosures will be updated before launch, and ads will never interrupt active or paused focus sessions.</li>
+        <li><strong>Google AdMob &amp; SDK Data Collection:</strong> Study Clock shows minimal, focus-safe ads strictly outside focus sessions: adaptive banner ads appear only in <strong>Settings</strong> and <strong>Profile</strong> (no banner ads are placed on Clock, Timers, or Study Dashboard) and are automatically hidden whenever any Study, Timer, Stopwatch, or Pomodoro session is running or paused. Frequency-capped transition interstitial ads (shown only when exiting Settings) are strictly capped at <strong>2 per day</strong> with a <strong>15-minute cooldown</strong>, <strong>zero cold-start ads</strong>, and are never shown during active or paused focus sessions. To serve and measure ads and prevent invalid traffic/fraud, the Google Mobile Ads SDK automatically collects and shares with Google: device <strong>Advertising ID</strong> (<code>com.google.android.gms.permission.AD_ID</code>), IP address (which may be used by Google to estimate coarse location), app interaction/ad impression events, and device diagnostic information (such as device model, OS version, screen dimensions, and ad performance diagnostics).</li>
+        <li><strong>EU/EEA/UK User Consent (UMP SDK):</strong> For users in the European Economic Area, the United Kingdom, and Switzerland, Study Clock uses Google's User Messaging Platform (UMP) to request consent before initializing ads. Users can review, change, or revoke their ad personalization consent at any time via <strong>Settings &rarr; Support &amp; Legal &rarr; Privacy Options</strong>.</li>
       </ul>
     </div>
 
     <div class="card">
       <h2>5. Device Permissions Explained</h2>
       <ul>
-        <li><code>INTERNET</code> &amp; <code>ACCESS_NETWORK_STATE</code>: Required for optional Google Sign-In and optional Cloud Firestore sync.</li>
+        <li><code>INTERNET</code> &amp; <code>ACCESS_NETWORK_STATE</code>: Required for optional Cloud Firestore sync, Google Sign-In, and AdMob ad loading.</li>
+        <li><code>com.google.android.gms.permission.AD_ID</code>: Used by Google Mobile Ads SDK on Android 13+ for ad delivery, frequency capping, and invalid-traffic protection.</li>
         <li><code>POST_NOTIFICATIONS</code>: Used on Android 13+ to display active study session chronometer notifications and countdown timer completion alerts.</li>
         <li><code>FOREGROUND_SERVICE</code> &amp; <code>FOREGROUND_SERVICE_SPECIAL_USE</code>: Keeps your active study session chronometer notification running accurately when you minimize the app during a study session.</li>
         <li><code>USE_EXACT_ALARM</code> / <code>SCHEDULE_EXACT_ALARM</code>: Ensures countdown timers and Pomodoro alerts ring at the exact second they finish.</li>
         <li><code>VIBRATE</code>: Used for tactile haptic feedback and countdown timer / Pomodoro completion alerts.</li>
         <li><code>DETECT_SCREEN_CAPTURE</code> (Android 14+): Detects when you take a screenshot inside the app solely to offer an optional on-screen shortcut to the Focus Share Card Studio. No screenshots are ever uploaded or transmitted off your device.</li>
       </ul>
-      <p><em>Note:</em> Advertising ID (<code>com.google.android.gms.permission.AD_ID</code>) and Android AdServices permissions are stripped from the <code>v1.0.0</code> release build.</p>
     </div>
 
     <div class="card">
@@ -77,7 +77,7 @@
       <ul>
         <li><strong>Local On-Device Data (SQLite &amp; SharedPreferences):</strong> Retained locally on your device only for as long as Study Clock remains installed, or until you clear app storage, uninstall the app, or trigger in-app account deletion.</li>
         <li><strong>Synced Cloud Account, Profile &amp; Study Sessions (<code>users/{uid}</code> and <code>users/{uid}/study_sessions/*</code>):</strong> Retained in Google Cloud Firestore for as long as your Study Clock account remains active so you can sync and restore your study history across devices. We do not auto-expire active study logs, because users rely on multi-year career and semester study analytics; instead, these records are retained until you delete them in-app or submit a deletion request.</li>
-        <li><strong>Advertising Telemetry:</strong> Study Clock <code>v1.0.0</code> collects no advertising telemetry. If ads are added in a future update, Google's Privacy Policy (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a>) will apply.</li>
+        <li><strong>Google AdMob Telemetry:</strong> Any ad-serving and Advertising ID signals collected by the Google Mobile Ads SDK are retained and governed by <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>.</li>
       </ul>
       <p><strong>How to Delete Your Account &amp; Data:</strong></p>
       <ul>
@@ -88,7 +88,7 @@
 
     <div class="card">
       <h2>7. Security &amp; Contact Us</h2>
-      <p>All data transmitted between Study Clock and Google Firebase (Authentication and Cloud Firestore) is encrypted in transit using HTTPS/TLS. If you have questions or privacy requests, contact:</p>
+      <p>All data transmitted between Study Clock, Google Firebase (Authentication and Cloud Firestore), and Google AdMob is encrypted in transit using HTTPS/TLS. If you have questions or privacy requests, contact:</p>
       <p><strong>Salman Mallah</strong><br />Email: <a href="mailto:developer.salmanmallah@gmail.com">developer.salmanmallah@gmail.com</a><br />Account Deletion Portal: <a href="https://salmanmallah.github.io/delete-account.html">https://salmanmallah.github.io/delete-account.html</a></p>
     </div>
   </div>
