@@ -57,7 +57,7 @@
         <li>Scroll to the bottom and tap <strong>Delete Account &amp; Data</strong>.</li>
         <li>Tap <strong>Delete</strong> in the confirmation dialog and confirm the Google account re-authentication prompt.</li>
       </ol>
-      <p>Your Cloud Firestore profile (<code>users/{uid}</code>), synced study/work sessions (<code>users/{uid}/study_sessions/*</code>), custom tags, local device logs, and Firebase Authentication user account are deleted immediately and the app returns to Guest Mode.</p>
+      <p>Upon successful Google re-authentication and server confirmation, your Cloud Firestore profile (<code>users/{uid}</code>), synced study/work sessions (<code>users/{uid}/study_sessions/*</code>), custom tags, local device study logs, and Firebase Authentication user account are deleted and the app returns to Guest Mode.</p>
     </div>
 
     <div class="card">
@@ -92,8 +92,8 @@
       <h2>What Data Is Deleted vs. Retained &amp; Retention Schedule</h2>
       <ul>
         <li><strong>Cloud Account &amp; Server Data (Deleted Immediately In-App / Within 7 Calendar Days via Email Request):</strong> Firebase Authentication account record (<code>UID</code>, email address, display name), Cloud Firestore user profile document (<code>users/{uid}</code>), all synced study/work session records (<code>users/{uid}/study_sessions/*</code>), and synced custom subject tags.</li>
-        <li><strong>Local On-Device Data (SQLite &amp; SharedPreferences):</strong> Deleted immediately when you use Option 1 (In-App Deletion), or when you uninstall Study Clock / clear app storage in Android Settings. (Because local SQLite files reside strictly on your physical device, an out-of-app email request deletes your server-side cloud account and cloud backups, while uninstalling the app removes local device files.)</li>
-        <li><strong>Zero Server-Side Retention After Deletion:</strong> No personal account or study log data is retained on our servers after deletion completes.</li>
+        <li><strong>Local On-Device Data (SQLite &amp; SharedPreferences):</strong> Local SQLite study/work logs and account profile data are deleted immediately when you complete Option 1 (In-App Deletion). Local display preferences (<code>timescreen_prefs</code>, such as clock format, orientation, alarm tone, theme, and font) remain on your device until you uninstall Study Clock or clear app storage in Android Settings. (Because local files reside strictly on your physical device, an out-of-app email request deletes your server-side cloud account and cloud backups, while uninstalling the app removes all local device files.)</li>
+        <li><strong>Post-Deletion Server Retention:</strong> No personal profile, email address, custom tags, or study/work log data is retained on our servers after deletion completes. If any Google Play billing entitlement or anti-fraud ledger records exist (which may reference an account identifier or purchase token), they are retained solely for purchase restoration and fraud prevention.</li>
       </ul>
     </div>
   </div>

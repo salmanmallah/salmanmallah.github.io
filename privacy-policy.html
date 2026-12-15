@@ -25,7 +25,7 @@
   <div class="container">
     <p style="margin-bottom:14px;"><a href="/">&larr; Back to Study Clock Home</a></p>
     <h1>Privacy Policy — Study Clock</h1>
-    <p class="meta">Effective Date: December 9, 2026 &bull; Package Name: <code>com.puremode.studyclock</code> &bull; Developer: PureMode Apps (<a href="mailto:developer.salmanmallah@gmail.com">developer.salmanmallah@gmail.com</a>)</p>
+    <p class="meta">Effective Date: December 15, 2026 &bull; Package Name: <code>com.puremode.studyclock</code> &bull; Developer: PureMode Apps (<a href="mailto:developer.salmanmallah@gmail.com">developer.salmanmallah@gmail.com</a>)</p>
 
     <div class="card">
       <h2>1. Overview &amp; Offline-First Design</h2>
@@ -54,7 +54,7 @@
       <h2>4. Advertising, Advertising ID &amp; UMP GDPR Consent</h2>
       <ul>
         <li><strong>Google AdMob &amp; SDK Data Collection:</strong> Study Clock shows minimal, focus-safe ads strictly outside focus sessions: adaptive banner ads appear only in <strong>Settings</strong> and <strong>Profile</strong> (no banner ads are placed on Clock, Timers, or Study Dashboard) and are automatically hidden whenever any Study, Timer, Stopwatch, or Pomodoro session is running or paused. Frequency-capped transition interstitial ads (shown only when exiting Settings) are strictly capped at <strong>2 per day</strong> with a <strong>15-minute cooldown</strong>, <strong>zero cold-start ads</strong>, and are never shown during active or paused focus sessions. To serve and measure ads and prevent invalid traffic/fraud, the Google Mobile Ads SDK automatically collects and shares with Google: device <strong>Advertising ID</strong> (<code>com.google.android.gms.permission.AD_ID</code>), IP address (which may be used by Google to estimate coarse location), app interaction/ad impression events, and device diagnostic information (such as device model, OS version, screen dimensions, and ad performance diagnostics).</li>
-        <li><strong>EU/EEA/UK User Consent (UMP SDK):</strong> For users in the European Economic Area, the United Kingdom, and Switzerland, Study Clock uses Google's User Messaging Platform (UMP) to request consent before initializing ads. Users can review, change, or revoke their ad personalization consent at any time via <strong>Settings &rarr; Support &amp; Legal &rarr; Privacy Options</strong>.</li>
+        <li><strong>EU/EEA/UK User Consent (UMP SDK):</strong> For users in the European Economic Area, the United Kingdom, and Switzerland, Study Clock uses Google's User Messaging Platform (UMP) to request consent before initializing ads. In regions where UMP consent is required, users can review, change, or revoke their ad personalization consent at any time via <strong>Settings &rarr; Support &amp; Legal &rarr; Privacy Options</strong>.</li>
       </ul>
     </div>
 
@@ -67,7 +67,7 @@
         <li><code>FOREGROUND_SERVICE</code> &amp; <code>FOREGROUND_SERVICE_SPECIAL_USE</code>: Keeps your active study session chronometer notification running accurately when you minimize the app during a study session.</li>
         <li><code>USE_EXACT_ALARM</code> / <code>SCHEDULE_EXACT_ALARM</code>: Ensures countdown timers and Pomodoro alerts ring at the exact second they finish.</li>
         <li><code>VIBRATE</code>: Used for tactile haptic feedback and countdown timer / Pomodoro completion alerts.</li>
-        <li><code>DETECT_SCREEN_CAPTURE</code> (Android 14+): Detects when you take a screenshot inside the app solely to offer an optional on-screen shortcut to the Focus Share Card Studio. No screenshots are ever uploaded or transmitted off your device.</li>
+        <li><code>DETECT_SCREEN_CAPTURE</code> (Android 14+): Detects when you take a screenshot on the <strong>Study</strong> or <strong>Profile</strong> screens solely to offer an optional on-screen shortcut to the Focus Share Card Studio. No screenshots are ever uploaded or transmitted off your device.</li>
       </ul>
     </div>
 
@@ -75,19 +75,33 @@
       <h2>6. Data Retention Schedule &amp; Account / Data Deletion</h2>
       <p><strong>Retention Periods &amp; Criteria:</strong></p>
       <ul>
-        <li><strong>Local On-Device Data (SQLite &amp; SharedPreferences):</strong> Retained locally on your device only for as long as Study Clock remains installed, or until you clear app storage, uninstall the app, or trigger in-app account deletion.</li>
-        <li><strong>Synced Cloud Account, Profile &amp; Study Sessions (<code>users/{uid}</code> and <code>users/{uid}/study_sessions/*</code>):</strong> Retained in Google Cloud Firestore for as long as your Study Clock account remains active so you can sync and restore your study history across devices. We do not auto-expire active study logs, because users rely on multi-year career and semester study analytics; instead, these records are retained until you delete them in-app or submit a deletion request.</li>
+        <li><strong>Local On-Device Data (SQLite &amp; SharedPreferences):</strong> Local study/work session logs and account profile data are retained on your device until you clear app storage, uninstall the app, or complete in-app account deletion. Local display preferences (<code>timescreen_prefs</code>, such as 12h/24h format, orientation, alarm tone, theme, and font) remain stored locally on your device until you clear app storage or uninstall Study Clock.</li>
+        <li><strong>Synced Cloud Account, Profile &amp; Study Sessions (<code>users/{uid}</code> and <code>users/{uid}/study_sessions/*</code>):</strong> Retained in Google Cloud Firestore for as long as your Study Clock account remains active so you can sync and restore your study history across devices. We do not auto-expire active study logs, because users rely on multi-year career and semester study analytics; instead, these records are retained until you delete them in-app or submit a deletion request. If any Google Play billing entitlement or anti-fraud ledger records exist (which may reference an account identifier or purchase token), they are retained solely for purchase restoration and fraud prevention.</li>
         <li><strong>Google AdMob Telemetry:</strong> Any ad-serving and Advertising ID signals collected by the Google Mobile Ads SDK are retained and governed by <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>.</li>
       </ul>
       <p><strong>How to Delete Your Account &amp; Data:</strong></p>
       <ul>
-        <li><strong>In-App Instant Deletion:</strong> Open <strong>Study Clock &rarr; Settings &rarr; Account Card (Profile) &rarr; Delete Account &amp; Data</strong>. After Google re-authentication, this immediately deletes your synced study/work sessions (<code>users/{uid}/study_sessions/*</code>), deletes your Firestore profile document (<code>users/{uid}</code>), wipes local device account logs, deletes your Firebase Authentication user record, and signs you out to Guest Mode.</li>
+        <li><strong>In-App Instant Deletion:</strong> Open <strong>Study Clock &rarr; Settings &rarr; Account Card (Profile) &rarr; Delete Account &amp; Data</strong>. Upon successful Google re-authentication and server confirmation, this immediately deletes your synced study/work sessions (<code>users/{uid}/study_sessions/*</code>), deletes your Firestore profile document (<code>users/{uid}</code>), wipes local device study logs and account profile data, deletes your Firebase Authentication user record, and signs you out to Guest Mode.</li>
         <li><strong>Out-of-App Web Deletion Request:</strong> Visit <a href="https://salmanmallah.github.io/delete-account.html">https://salmanmallah.github.io/delete-account.html</a> or email <a href="mailto:developer.salmanmallah@gmail.com">developer.salmanmallah@gmail.com</a> from your registered Google Account email address. Out-of-app deletion requests are fulfilled within <strong>7 calendar days</strong>.</li>
       </ul>
     </div>
 
     <div class="card">
-      <h2>7. Security &amp; Contact Us</h2>
+      <h2>7. Children's Privacy</h2>
+      <p>Study Clock is a general-audience productivity and focus timer application and is not directed to children under the age of 13 (or the applicable minimum age of digital consent in your jurisdiction). We do not knowingly collect personal information from children. If you are a parent or guardian and believe your child has provided personal data via optional Google Sign-In, please contact <a href="mailto:developer.salmanmallah@gmail.com">developer.salmanmallah@gmail.com</a> and we will promptly delete the account and associated cloud records.</p>
+    </div>
+
+    <div class="card">
+      <h2>8. GDPR Legal Bases, User Rights &amp; International Transfers</h2>
+      <ul>
+        <li><strong>Data Controller &amp; Legal Bases:</strong> PureMode Apps is the data controller for Study Clock account and cloud sync data. We process optional Google Sign-In and Cloud Firestore sync data on the basis of <strong>performance of a service requested by you</strong>, process personalized advertising signals in EEA/UK/Switzerland strictly on the basis of <strong>your UMP consent</strong>, and rely on <strong>legitimate interests</strong> for security, crash stability, and invalid-traffic/fraud prevention.</li>
+        <li><strong>Your Privacy Rights (EEA/UK/Switzerland):</strong> Where applicable under GDPR or UK GDPR, you have the right to access, rectify, export (via in-app CSV export), restrict, or erase your personal data, withdraw ad consent at any time via <strong>Settings &rarr; Support &amp; Legal &rarr; Privacy Options</strong>, and lodge a complaint with your local data protection supervisory authority.</li>
+        <li><strong>International Data Transfers:</strong> Optional Cloud Firestore sync, Firebase Authentication, and Google AdMob services are provided by Google LLC and may process data on servers outside your country of residence under Google's standard contractual clauses and data-protection safeguards.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>9. Security &amp; Contact Us</h2>
       <p>All data transmitted between Study Clock, Google Firebase (Authentication and Cloud Firestore), and Google AdMob is encrypted in transit using HTTPS/TLS. If you have questions or privacy requests, contact:</p>
       <p><strong>PureMode Apps</strong><br />Email: <a href="mailto:developer.salmanmallah@gmail.com">developer.salmanmallah@gmail.com</a><br />Account Deletion Portal: <a href="https://salmanmallah.github.io/delete-account.html">https://salmanmallah.github.io/delete-account.html</a></p>
     </div>
