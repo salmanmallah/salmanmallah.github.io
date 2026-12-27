@@ -125,10 +125,13 @@
       <p>
         Full Quran Arabic text (114 Surahs), English/Urdu/Roman Urdu translations, authentic Adhkar, prayer math,
         and Qibla calculations work completely offline. Internet access is used only when you choose to stream or
-        download Quran audio recitations and word timestamps from public open Islamic archives
-        (<strong>Quran Foundation API / EveryAyah CDN / Hugging Face Open Quran Archive</strong>). As with any standard HTTPS request, those public
-        content servers receive your device's IP address to deliver the requested audio file. Downloaded audio files
-        are stored privately inside app storage on your device and can be deleted anytime in Settings.
+        download Quran audio recitations and word timestamps from public open Islamic archives:
+        <code>api.quran.com</code>, <code>verses.quran.com</code>, <code>everyayah.com</code>,
+        <code>mirrors.quranicaudio.com</code>, and <code>huggingface.co</code> (Apache-2.0 Quranic Recitation archive).
+        As with any standard HTTPS request, those public content hosts receive your device's IP address and basic
+        network headers ephemerally in order to deliver the requested audio or timing file. PureMode Apps does not
+        operate backend servers, does not log your requests, and does not attach any account or advertising identifier.
+        Downloaded audio files are stored privately inside app storage on your device and can be deleted anytime in Settings.
       </p>
     </section>
 
